@@ -1,0 +1,39 @@
+{
+  "name": "the-traitors",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/server/index.ts",
+    "build:next": "next build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:next && npm run build:server",
+    "start": "node dist-server/server/index.js",
+    "test:engine": "tsx scripts/test-engine.ts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "next": "^15.3.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.1.6",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.3"
+  }
+}

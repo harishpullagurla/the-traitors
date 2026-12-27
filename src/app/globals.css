@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #090a0d;
+  --color-slate-velvet: #14161b;
+  --color-emerald-cloak: #0f3d2e;
+  --color-emerald-glow: #1c6b50;
+  --color-crimson-wax: #8b1a1a;
+  --color-crimson-bright: #b02626;
+  --color-antique-gold: #c9a24b;
+  --color-antique-gold-dim: rgba(201, 162, 75, 0.35);
+  --color-parchment: #e8dcc4;
+  --color-parchment-edge: #cfc09f;
+  --color-ink: #1b1510;
+
+  --font-display: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #090a0d;
+  --surface-slate: #14161b;
+  --accent-emerald: #0f3d2e;
+  --accent-crimson: #8b1a1a;
+  --accent-gold: #c9a24b;
+  --parchment: #e8dcc4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-obsidian);
+  color: #efe7d8;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-cinzel), Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Film-grain / subtle parchment noise overlay across viewport */
+.manor-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Architectural chamfered corners */
+.chamfer {
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+
+/* Aged vintage newspaper broadsheet surface */
+.parchment-sheet {
+  background-color: #e8dcc4;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 236, 0.72), transparent 68%),
+    radial-gradient(ellipse at 12% 90%, rgba(128, 96, 56, 0.2), transparent 55%),
+    radial-gradient(ellipse at 92% 85%, rgba(105, 76, 44, 0.22), transparent 58%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 68, 42, 0.018) 0px,
+      rgba(90, 68, 42, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  color: #1b1510;
+  box-shadow:
+    inset 0 0 42px rgba(92, 65, 34, 0.28),
+    inset 0 0 0 1px rgba(92, 65, 34, 0.4),
+    0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-cinzel), Georgia, serif;
+  float: left;
+  font-size: 3.1rem;
+  line-height: 0.85;
+  padding-right: 0.55rem;
+  padding-top: 0.18rem;
+  color: #8b1a1a;
+  font-weight: 700;
+}
+
+/* Gold metallic hairline sheen */
+.gold-shimmer {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(201, 162, 75, 0.22) 48%,
+    rgba(255, 235, 175, 0.32) 50%,
+    rgba(201, 162, 75, 0.18) 52%,
+    transparent 80%
+  );
+  background-size: 250% 100%;
+  animation: tarotSheen 4.8s ease-in-out infinite;
+}
+
+@keyframes tarotSheen {
+  0%,
+  100% {
+    background-position: 140% 0;
+  }
+  50% {
+    background-position: -40% 0;
+  }
+}
+
+@keyframes candlePulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+.candle-pulse {
+  animation: candlePulse 5.2s ease-in-out infinite;
+}
+
+/* Thin antique scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.32);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 162, 75, 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer,
+  .candle-pulse {
+    animation: none;
+  }
+}
